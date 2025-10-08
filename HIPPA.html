@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive HIPAA Compliance Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Calm Neutral Tones -->
+    <!-- Application Structure Plan: The SPA is designed as a "Compliance Journey," guiding users from the foundational "why" to the practical "how." A sticky top navigation allows non-linear exploration of four thematic sections: 1) The Imperative (Why Automate?), 2) Core Principles, 3) Key Takeaways, and 4) An interactive Action Plan. This structure breaks down the dense report into digestible, interactive modules (cards, tabs, accordions) to enhance understanding and engagement for startup stakeholders, prioritizing a task-oriented flow over the original linear document format. -->
+    <!-- Visualization & Content Choices: 1. Report Info: Core concepts of HIPAA automation. Goal: Inform/Organize. Viz/Presentation: Interactive cards with icons (HTML/Tailwind). Interaction: Click-to-reveal details. Justification: Simplifies complex ideas into clear, separate points. Library: Vanilla JS. 2. Report Info: Technical/procedural safeguards. Goal: Organize/Compare. Viz/Presentation: Interactive tabs. Interaction: Click to switch content panes. Justification: Allows easy comparison of different compliance functions. Library: Vanilla JS. 3. Report Info: Strategic lessons. Goal: Inform. Viz/Presentation: Grid of clickable cards opening modals. Interaction: Click-to-view. Justification: Prevents a long, overwhelming list by hiding details until requested. Library: Vanilla JS. 4. Report Info: Actionable roadmap. Goal: Guide/Organize. Viz/Presentation: Accordion-style checklist. Interaction: Click-to-expand phases and steps. Justification: Transforms a static table into a step-by-step, manageable plan. Library: Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght400;500;700&display=swap');
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link.active {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+        .tab-btn.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            color: #3b82f6;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-slate-700">Navington Compliance</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#imperative" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Why Automate?</a>
+                        <a href="#principles" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Core Principles</a>
+                        <a href="#takeaways" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Key Takeaways</a>
+                        <a href="#action-plan" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Action Plan</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <section id="hero" class="text-center mb-20">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">Interactive HIPAA Compliance Roadmap</h1>
+            <p class="mt-4 max-w-3xl mx-auto text-lg text-slate-600">An interactive guide to navigating the HIPAA compliance strategy for AI-driven health applications, based on the Navington Technologies report.</p>
+        </section>
+
+        <section id="imperative" class="mb-20 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">Why Automate Compliance?</h2>
+                <p class="mt-2 text-lg text-slate-600">Automated platforms transform HIPAA compliance from a periodic task into a continuous, real-time function.</p>
+            </div>
+            <div id="imperative-cards" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        </section>
+
+        <section id="principles" class="mb-20 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">Core Compliance Principles</h2>
+                <p class="mt-2 text-lg text-slate-600">Your chosen platform must support these key technical safeguards for handling health data.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center border-b border-slate-200 mb-8 space-x-2 sm:space-x-4" id="principles-tabs"></div>
+                <div id="principles-content"></div>
+            </div>
+        </section>
+
+        <section id="takeaways" class="mb-20 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">Key Strategic Takeaways</h2>
+                <p class="mt-2 text-lg text-slate-600">Critical lessons for integrating compliance into your startup's DNA.</p>
+            </div>
+            <div id="takeaways-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <section id="action-plan" class="scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">Your HIPAA Success Action Plan</h2>
+                <p class="mt-2 text-lg text-slate-600">An interactive roadmap to guide Navington Technologies through implementation.</p>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-4" id="action-plan-accordion"></div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-20">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+            <p>&copy; 2025 Navington Technologies. This interactive guide is for informational purposes.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Takeaways -->
+    <div id="takeaway-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6 sm:p-8">
+                <div class="flex justify-between items-start">
+                    <h3 id="modal-title" class="text-2xl font-bold text-slate-900"></h3>
+                    <button id="modal-close-btn" class="text-slate-500 hover:text-slate-800">&times;</button>
+                </div>
+                <p id="modal-content" class="mt-4 text-slate-600"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db;
+        let auth;
+        let userId = null;
+
+        async function initFirebase() {
+            try {
+                setLogLevel('Debug');
+                const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                    } else {
+                        userId = crypto.randomUUID();
+                    }
+                    initApp();
+                });
+
+            } catch (error) {
+                console.error("Firebase Initialization or Authentication Error:", error);
+                userId = crypto.randomUUID();
+                initApp();
+            }
+        }
+
+        function initApp() {
+            const data = {
+                imperative: [
+                    { title: "Automate Evidence Collection", icon: "⚙️", content: "Platforms integrate with cloud environments (AWS, Azure, GCP) to automatically collect evidence of security controls, ensuring you're always audit-ready." },
+                    { title: "Continuous Control Monitoring", icon: "👁️", content: "Monitor your entire tech stack in real-time, receiving immediate alerts on non-compliance issues to allow for prompt remediation." },
+                    { title: "Centralize Documentation", icon: "📂", content: "Serve as a single, auditable repository for all compliance policies, risk assessments, training records, and Business Associate Agreements (BAAs)." },
+                    { title: "Streamline Risk Management", icon: "🎯", content: "Facilitate regular, automated Security Risk Assessments (SRAs) to identify vulnerabilities specific to your AI application’s data flow." }
+                ],
+                principles: [
+                    { id: 'audit', title: "Audit Controls", function: "Ensures logs are tamper-proof, verifiable, and retained for the minimum six-year period.", requirement: "Must track every access, use, and modification of ePHI, securing logs with cryptographic immutability." },
+                    { id: 'access', title: "Access Control", function: "Automates periodic access reviews and continuously validates Role Based Access Control (RBAC).", requirement: "Must monitor all user and system accounts daily to enforce the Principle of Least Privilege and trigger alerts for suspicious activity." },
+                    { id: 'baa', title: "BAA Management", function: "Centralizes BAAs and monitors the compliance posture of all third-party vendors (e.g., cloud providers, AI service hosts).", requirement: "Must ensure all partners who process PHI have a valid BAA and meet Navington’s security standards." }
+                ],
+                takeaways: [
+                    { title: "Compliance is Continuous", content: "Navington must recognize that HIPAA is not a one-time project. It requires perpetual, automated monitoring to sustain compliance and scale operations securely." },
+                    { title: "Log Integrity is Primary Defense", content: "Regulatory scrutiny will heavily rely on audit logs. The startup must prioritize generating immutable, cryptographically secured logs that can withstand forensic analysis." },
+                    { title: "Security Must be Policy-Driven", content: "Technical controls are only provable if they are documented and governed by formal policies. The platform proves that actions align with documented rules." },
+                    { title: "The 'Minimum Necessary' Rule", content: "Navington must design the AI application to collect, use, and disclose only the minimum necessary PHI required to achieve the app's stated purpose." },
+                    { title: "AI Model Data is a HIPAA Concern", content: "If the AI model interacts with PHI, that data is subject to all HIPAA safeguards. Ensure PHI is de-identified or encrypted before use, and that the AI provider signs a BAA." },
+                    { title: "Incident Response Must Be Practiced", content: "Establish and practice a formal Breach Notification Rule plan to ensure the company can meet short reporting deadlines (e.g., 60 days to HHS)." },
+                    { title: "Absence of Certification Requires Audits", content: "Since no official 'HIPAA certification' exists, Navington will rely on third-party audits. The platform's chief function is to assemble the evidence for a successful audit." }
+                ],
+                actionPlan: [
+                    { phase: "Foundational Setup", steps: [{ step: "Appoint a Security Officer", objective: "Fulfill the mandated Security Rule requirement and assign accountability for the overall HIPAA program." }] },
+                    { phase: "Risk Assessment", steps: [{ step: "Conduct a Comprehensive SRA", objective: "Use the auditing platform's tools to map ePHI flows through the AI application and identify every specific vulnerability before launch." }] },
+                    { phase: "Infrastructure", steps: [{ step: "Select BAA-Signing Partners", objective: "Use only cloud infrastructure and AI service providers that will sign a Business Associate Agreement, ensuring shared compliance responsibility." }] },
+                    { phase: "Technical Control", steps: [{ step: "Enforce MFA and Encryption", objective: "Mandate Multi-Factor Authentication (MFA) for all access and enforce encryption for all ePHI, both at rest and in transit." }] },
+                    { phase: "Operationalization", steps: [{ step: "Integrate Compliance Platform", objective: "Fully integrate the chosen automation software to continuously collect evidence and monitor technical controls in real-time." }] },
+                    { phase: "Workforce", steps: [{ step: "Mandatory Training Protocol", objective: "Establish and track initial and annual security/privacy training for all employees using the platform’s tracking features." }] },
+                    { phase: "AI Data Governance", steps: [{ step: "Apply De-identification to Datasets", objective: "Implement protocols to de-identify or encrypt PHI before it is used for AI model training or processing to minimize exposure." }] },
+                ]
+            };
+
+            const imperativeContainer = document.getElementById('imperative-cards');
+            data.imperative.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-lg border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer";
+                card.innerHTML = `
+                    <div class="text-3xl mb-4">${item.icon}</div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">${item.title}</h3>
+                    <p class="text-slate-600 text-sm">${item.content}</p>
+                `;
+                imperativeContainer.appendChild(card);
+            });
+
+            const principlesTabsContainer = document.getElementById('principles-tabs');
+            const principlesContentContainer = document.getElementById('principles-content');
+            data.principles.forEach((item, index) => {
+                const tabBtn = document.createElement('button');
+                tabBtn.className = `tab-btn px-3 sm:px-6 py-2 rounded-md text-sm sm:text-base font-medium border-b-2 border-transparent transition-colors`;
+                tabBtn.textContent = item.title;
+                tabBtn.dataset.tabId = item.id;
+                if (index === 0) tabBtn.classList.add('active');
+                principlesTabsContainer.appendChild(tabBtn);
+
+                const contentDiv = document.createElement('div');
+                contentDiv.id = item.id;
+                contentDiv.className = `p-6 bg-white rounded-lg border border-slate-200 ${index !== 0 ? 'hidden' : ''}`;
+                contentDiv.innerHTML = `
+                    <h4 class="font-bold text-blue-600 mb-2">Platform Function</h4>
+                    <p class="text-slate-700 mb-4">${item.function}</p>
+                    <h4 class="font-bold text-blue-600 mb-2">Navington's Requirement</h4>
+                    <p class="text-slate-700">${item.requirement}</p>
+                `;
+                principlesContentContainer.appendChild(contentDiv);
+            });
+            
+            principlesTabsContainer.addEventListener('click', e => {
+                if (e.target.classList.contains('tab-btn')) {
+                    const tabId = e.target.dataset.tabId;
+                    principlesTabsContainer.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    principlesContentContainer.querySelectorAll('div').forEach(content => {
+                        content.id === tabId ? content.classList.remove('hidden') : content.classList.add('hidden');
+                    });
+                }
+            });
+
+            const takeawaysGrid = document.getElementById('takeaways-grid');
+            const modal = document.getElementById('takeaway-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+
+            data.takeaways.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-lg border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer flex items-start space-x-4";
+                card.innerHTML = `
+                    <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-slate-100 text-blue-600 font-bold rounded-full">${index + 1}</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900">${item.title}</h3>
+                        <p class="text-sm text-blue-600 mt-1">Learn more &rarr;</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    modalTitle.textContent = item.title;
+                    modalContent.textContent = item.content;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+                takeawaysGrid.appendChild(card);
+            });
+
+            modalCloseBtn.addEventListener('click', () => modal.classList.add('hidden'));
+            modal.addEventListener('click', e => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+
+            const accordionContainer = document.getElementById('action-plan-accordion');
+            data.actionPlan.forEach(item => {
+                const group = document.createElement('div');
+                group.className = "bg-white rounded-lg border border-slate-200 shadow-sm";
+                
+                const header = document.createElement('button');
+                header.className = "accordion-header w-full text-left p-4 font-bold text-lg text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors";
+                header.innerHTML = `<span>${item.phase}</span> <span class="transform transition-transform duration-300 text-blue-600 text-2xl">&plus;</span>`;
+                
+                const content = document.createElement('div');
+                content.className = "accordion-content";
+                const contentInner = document.createElement('div');
+                contentInner.className = "p-4 border-t border-slate-200";
+                
+                item.steps.forEach(stepItem => {
+                    contentInner.innerHTML += `
+                        <div class="mb-3">
+                            <h4 class="font-semibold text-slate-800 flex items-center"><span class="text-blue-500 mr-2">&#10003;</span>${stepItem.step}</h4>
+                            <p class="text-slate-600 text-sm mt-1 pl-6">${stepItem.objective}</p>
+                        </div>`;
+                });
+
+                content.appendChild(contentInner);
+                group.appendChild(header);
+                group.appendChild(content);
+                accordionContainer.appendChild(group);
+
+                header.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight;
+                    if (isOpen) {
+                        content.style.maxHeight = null;
+                        header.querySelector('span:last-child').classList.remove('rotate-45');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        header.querySelector('span:last-child').classList.add('rotate-45');
+                    }
+                });
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-50% 0px -50% 0px' });
+            sections.forEach(section => observer.observe(section));
+        }
+        
+        initFirebase();
+    </script>
+</body>
+</html>
